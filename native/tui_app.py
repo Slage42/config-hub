@@ -80,6 +80,10 @@ class ConfigHubTUI(App):
     #left { width: 42; min-width: 30; border: solid $primary 30%; background: $panel; }
     #right { width: 1fr; border: solid $primary 30%; background: $surface; }
     #groups { height: 1fr; background: $panel; }
+    ListItem.group-header { background: $boost 35%; color: $primary; text-style: bold; height: auto; }
+    ListItem.group-header Label { color: $primary; text-style: bold; }
+    ListItem.config-item { height: auto; }
+    ListItem.config-item Label { color: $foreground; }
     #path { height: auto; padding: 0 1; color: $text-muted; background: $panel; }
     #editor { height: 1fr; }
     #status { height: auto; padding: 0 1; color: $text-muted; background: $panel; }
@@ -195,18 +199,18 @@ class ConfigHubTUI(App):
         lv.clear()
         # ungrouped
         for c in by_group.get(None, []):
-            item = ListItem(Label(f"• {c['title']}"))
+            item = ListItem(Label(f"• {c['title']}"), classes="config-item")
             item.data = c["id"]  # type: ignore[attr-defined]
             lv.append(item)
         for g in self.groups:
             items = by_group.get(g["id"], [])
             if not items:
                 continue
-            header = ListItem(Label(f"[{g['title']}]"))
+            header = ListItem(Label(f"▾ {g['title']}"), classes="group-header")
             header.data = None  # type: ignore[attr-defined]
             lv.append(header)
             for c in items:
-                item = ListItem(Label(f"  {c['title']}"))
+                item = ListItem(Label(f"    {c['title']}"), classes="config-item")
                 item.data = c["id"]  # type: ignore[attr-defined]
                 lv.append(item)
         if not self.configs:
