@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Config Hub (TUI)
+GenericName=Configuration Manager
+Comment=Manage Linux configuration files (terminal UI)
+Exec=config-hub-tui
+Icon=config-hub
+Terminal=true
+Categories=Settings;System;Utility;
+Keywords=config;settings;linux;tui;
+StartupNotify=false

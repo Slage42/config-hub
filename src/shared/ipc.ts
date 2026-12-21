@@ -1,0 +1,31 @@
+export const IPC_CHANNELS = {
+  GROUPS_LIST: 'groups:list',
+  GROUPS_CREATE: 'groups:create',
+  GROUPS_UPDATE: 'groups:update',
+  GROUPS_DELETE: 'groups:delete',
+  GROUPS_MOVE: 'groups:move',
+  CONFIGS_LIST: 'configs:list',
+  CONFIGS_CREATE: 'configs:create',
+  CONFIGS_UPDATE: 'configs:update',
+  CONFIGS_DELETE: 'configs:delete',
+  CONFIGS_MOVE: 'configs:move',
+  SETTINGS_GET: 'settings:get',
+  SETTINGS_SET: 'settings:set',
+  THEME_RYOKU: 'theme:ryoku',
+  PRESETS_SCAN: 'presets:scan',
+  TERMINALS_CREATE: 'terminals:create',
+  TERMINALS_WRITE: 'terminals:write',
+  TERMINALS_RESIZE: 'terminals:resize',
+  TERMINALS_KILL: 'terminals:kill',
+  PT_DATA: 'pty:data',
+  FILES_SAVE: 'files:save',
+  FILES_CHECK: 'files:check',
+  FILES_READ: 'files:read',
+  BACKUPS_LIST: 'backups:list',
+  BACKUPS_DELETE: 'backups:delete',
+  WORKSPACE_LIST: 'workspace:list',
+  WORKSPACE_SAVE: 'workspace:save',
+} as const
+
+export type IpcChannel =
+  | (typeof IPC_CHANNELS)[keyof typeof IPC_CHANNELS]

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Config Hub
+GenericName=Configuration Manager
+Comment=Manage Linux configuration files (GUI)
+Exec=config-hub
+Icon=config-hub
+Terminal=false
+Categories=Settings;System;Utility;
+Keywords=config;settings;linux;niri;hyprland;grub;
+StartupNotify=true

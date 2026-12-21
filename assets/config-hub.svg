@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Config Hub">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3a3328"/>
+      <stop offset="100%" stop-color="#181512"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3c97a"/>
+      <stop offset="100%" stop-color="#c98a3a"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="224" height="224" rx="56" fill="url(#bg)"/>
+  <rect x="16" y="16" width="224" height="224" rx="56" fill="none" stroke="#f3bd6e" stroke-opacity="0.18" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <rect x="52" y="62" width="72" height="132" rx="16" fill="#2a2622" stroke="#f3bd6e" stroke-opacity="0.25" stroke-width="2"/>
+    <rect x="64" y="82" width="28" height="6" rx="3" fill="#f3bd6e" fill-opacity="0.9"/>
+    <rect x="64" y="98" width="40" height="5" rx="2.5" fill="#ede1d4" fill-opacity="0.35"/>
+    <rect x="64" y="112" width="34" height="5" rx="2.5" fill="#ede1d4" fill-opacity="0.25"/>
+    <rect x="64" y="126" width="40" height="5" rx="2.5" fill="#ede1d4" fill-opacity="0.25"/>
+    <rect x="64" y="148" width="22" height="6" rx="3" fill="#f3bd6e" fill-opacity="0.55"/>
+    <rect x="64" y="164" width="36" height="5" rx="2.5" fill="#ede1d4" fill-opacity="0.2"/>
+  </g>
+  <g filter="url(#shadow)">
+    <rect x="132" y="62" width="72" height="132" rx="16" fill="#211e1b" stroke="#f3bd6e" stroke-opacity="0.35" stroke-width="2"/>
+    <rect x="144" y="80" width="48" height="8" rx="4" fill="url(#accent)"/>
+    <text x="146" y="108" font-family="ui-monospace, DejaVu Sans Mono, monospace" font-size="12" fill="#f3bd6e">&gt;_</text>
+    <rect x="168" y="100" width="24" height="4" rx="2" fill="#ede1d4" fill-opacity="0.45"/>
+    <rect x="146" y="120" width="20" height="4" rx="2" fill="#c98a3a" fill-opacity="0.9"/>
+    <rect x="170" y="120" width="24" height="4" rx="2" fill="#ede1d4" fill-opacity="0.35"/>
+    <rect x="146" y="132" width="14" height="4" rx="2" fill="#c98a3a" fill-opacity="0.9"/>
+    <rect x="164" y="132" width="30" height="4" rx="2" fill="#ede1d4" fill-opacity="0.35"/>
+    <rect x="146" y="144" width="26" height="4" rx="2" fill="#ede1d4" fill-opacity="0.25"/>
+    <rect x="146" y="164" width="46" height="14" rx="7" fill="#f3bd6e" fill-opacity="0.18" stroke="#f3bd6e" stroke-opacity="0.5"/>
+    <circle cx="156" cy="171" r="2.5" fill="#f3bd6e"/>
+    <rect x="162" y="169" width="22" height="4" rx="2" fill="#f3bd6e" fill-opacity="0.7"/>
+  </g>
+  <circle cx="128" cy="128" r="18" fill="url(#accent)"/>
+  <circle cx="128" cy="128" r="18" fill="none" stroke="#fff2d8" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M120 128h16M128 120v16" stroke="#2a1d0a" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

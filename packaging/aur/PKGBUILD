@@ -1,0 +1,42 @@
+# Maintainer: slage <slage@users.noreply.github.com>
+pkgname=config-hub
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Native GTK/WebKit + TUI manager for Linux configuration files"
+arch=('any')
+url="https://github.com/slage/config-hub"
+license=('MIT')
+depends=(
+  'gtk3'
+  'webkit2gtk-4.1'
+  'python-gobject'
+  'python-textual'
+  'hicolor-icon-theme'
+)
+optdepends=(
+  'ttf-jetbrains-mono: JetBrains Mono editor font'
+  'ttf-fira-code: Fira Code editor font'
+  'ttf-iosevka: Iosevka editor font'
+  'ttf-dejavu: DejaVu Sans Mono editor font'
+)
+makedepends=('git')
+source=("$pkgname::git+https://github.com/slage/config-hub.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+package() {
+  install -d "$pkgdir/usr/share/$pkgname"
+  cp -a "$srcdir/$pkgname/native" "$pkgdir/usr/share/$pkgname/"
+  cp -a "$srcdir/$pkgname/out" "$pkgdir/usr/share/$pkgname/"
+  cp -a "$srcdir/$pkgname/assets" "$pkgdir/usr/share/$pkgname/"
+  cp -a "$srcdir/$pkgname/docs" "$pkgdir/usr/share/$pkgname/" 2>/dev/null || true
+  install -Dm644 "$srcdir/$pkgname/README.md" "$pkgdir/usr/share/$pkgname/README.md"
+  install -Dm644 "$srcdir/$pkgname/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+
+  install -Dm755 "$srcdir/$pkgname/packaging/aur/config-hub" "$pkgdir/usr/bin/config-hub"
+  install -Dm755 "$srcdir/$pkgname/packaging/aur/config-hub-cli" "$pkgdir/usr/bin/config-hub-cli"
+  install -Dm755 "$srcdir/$pkgname/packaging/aur/config-hub-tui" "$pkgdir/usr/bin/config-hub-tui"
+
+  install -Dm644 "$srcdir/$pkgname/assets/config-hub.desktop" "$pkgdir/usr/share/applications/config-hub.desktop"
+  install -Dm644 "$srcdir/$pkgname/assets/config-hub-tui.desktop" "$pkgdir/usr/share/applications/config-hub-tui.desktop"
+  install -Dm644 "$srcdir/$pkgname/assets/config-hub.svg" "$pkgdir/usr/share/icons/hicolor/scalable/apps/config-hub.svg"
+}

@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-hub-accent: var(--hub-accent, #0f172a);
+}
+
+/* Default dark: neutral warm-dark (no blue tint). */
+:root.dark:not([data-theme="nord"]):not([data-theme="amber"]):not([data-theme="ryoku"]) {
+  --hub-accent: #c9a06a;
+  --color-slate-50: #f5f2ee;
+  --color-slate-100: #e8e2da;
+  --color-slate-200: #d4ccc0;
+  --color-slate-300: #b8ad9f;
+  --color-slate-400: #9a8f82;
+  --color-slate-500: #7a7168;
+  --color-slate-600: #5a544e;
+  --color-slate-700: #3f3a36;
+  --color-slate-800: #2c2926;
+  --color-slate-900: #211f1d;
+  --color-slate-950: #171615;
+}
+
+/* Default light accent (less harsh than pure slate-900). */
+:root[data-theme="light"] {
+  --hub-accent: #5c5a57;
+}
+
+:root {
+  --editor-surface-opacity: 1;
+  --editor-font: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+html.native-mode,
+body.native-mode,
+html.native-mode body,
+html.native-mode #root {
+  background: transparent !important;
+}
+
+/* Editor transparency applies to the editor surface only; text stays opaque.
+   Uses theme palette variables so colors follow the selected theme (not hardcoded blue/slate). */
+.editor-surface {
+  background-color: color-mix(in srgb, var(--color-slate-50, #f8fafc) calc(var(--editor-surface-opacity) * 100%), transparent);
+}
+.dark .editor-surface {
+  background-color: color-mix(in srgb, var(--color-slate-900, #1a1a1a) calc(var(--editor-surface-opacity) * 100%), transparent);
+}
+.editor-surface .editor-gutter {
+  background-color: color-mix(in srgb, var(--color-slate-100, #f1f5f9) calc(var(--editor-surface-opacity) * 100%), transparent);
+}
+.dark .editor-surface .editor-gutter {
+  background-color: color-mix(in srgb, var(--color-slate-950, #0a0a0a) calc(var(--editor-surface-opacity) * 100%), transparent);
+}
+.editor-surface .editor-text {
+  opacity: 1;
+}
+
+/* Static themes: Tailwind's slate utilities reference these variables, so a
+   whole palette can be changed without touching component classes. */
+:root[data-theme="nord"] {
+  --hub-accent: #88c0d0;
+  --color-slate-50: #eceff4;
+  --color-slate-100: #e5e9f0;
+  --color-slate-200: #d8dee9;
+  --color-slate-300: #a3be8c;
+  --color-slate-400: #81a1c1;
+  --color-slate-500: #616e88;
+  --color-slate-600: #4c566a;
+  --color-slate-700: #434c5e;
+  --color-slate-800: #3b4252;
+  --color-slate-900: #353c4a;
+  --color-slate-950: #2e3440;
+}
+
+:root[data-theme="amber"] {
+  --hub-accent: #d97706;
+  --color-slate-50: #fffbeb;
+  --color-slate-100: #fef3c7;
+  --color-slate-200: #fde68a;
+  --color-slate-300: #fcd34d;
+  --color-slate-400: #fbbf24;
+  --color-slate-500: #f59e0b;
+  --color-slate-600: #d97706;
+  --color-slate-700: #b45309;
+  --color-slate-800: #92400e;
+  --color-slate-900: #78350f;
+  --color-slate-950: #451a03;
+}

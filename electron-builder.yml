@@ -1,0 +1,19 @@
+appId: com.confighub.app
+productName: Config Hub
+
+directories:
+  output: release
+  buildResources: build
+
+asarUnpack:
+  - "**/*.node"
+
+files:
+  - dist/**
+  - node_modules/**
+
+linux:
+  target:
+    - AppImage
+    - deb
+    - rpm
