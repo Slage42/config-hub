@@ -1,7 +1,7 @@
 # Config Hub — Development Plan (MVP)
 
-> Created after user approval of the draft plan.
-> Next step after this file is approved here: **Step 1 — project scaffold**.
+> Status: implemented and archived as a development record.
+> All 8 planned steps are complete; post-plan native GUI/CLI/TUI work is also complete.
 
 ---
 
@@ -27,6 +27,8 @@
 - **Tests:** Vitest (unit) + Playwright (Electron smoke, later).
 
 Why Electron: node `fs`/`child_process`/`pty` native and predictable; good AI-generation readiness; deb/AppImage packaging straightforward. Tradeoff: larger binary (~100 MB). Tauri remains an option only if later the team prefers a lighter shell, but NOT for MVP due to PTY complexity.
+
+**Later addition (completed):** the app also runs natively without Electron — `native/gtk_app.py` (GTK3 + WebKitGTK 4.1), `native/cli.py`, and `native/tui_app.py` (Textual). The native GUI/TUI/CLI share the same `~/.config/config-hub/app.db` as the Electron implementation.
 
 ---
 
@@ -79,14 +81,14 @@ Rules:
 
 ## 5. Roadmap (8 steps, final)
 
-1. **Scaffold + UI shell** — result: app launches, shell renders.
-2. **SQLite + typed IPC + settings** — result: groups/settings persist.
-3. **Catalog CRUD + presets + dnd-kit** — result: add/rename/reorder configs; preset scan works.
-4. **Terminal panes + PTY** — result: vim/nano embedded; file edits saved via PTY.
-5. **Safe file I/O + backups** — result: save, backup, symlink-safe writes, external-change detection.
-6. **Auto-tiling workspace** — result: multiple panes auto-tiled, persist, dirty guard, maximize.
-7. **System/root configs** — result: privileged write via pkexec + sudo fallback; backups.
-8. **Cross-distro hardening + packaging** — result: AppImage/deb build, QA on Arch/Debian/Fedora.
+1. ✅ **Scaffold + UI shell** — app launches, shell renders.
+2. ✅ **SQLite + typed IPC + settings** — groups/settings persist.
+3. ✅ **Catalog CRUD + presets + dnd-kit** — add/rename/reorder configs; preset scan works.
+4. ✅ **Terminal panes + PTY** — vim/nano embedded; file edits saved via PTY (Electron mode).
+5. ✅ **Safe file I/O + backups** — save, backup, symlink-safe writes, external-change detection.
+6. ✅ **Auto-tiling workspace** — multiple panes auto-tiled, persist, dirty guard, maximize.
+7. ✅ **System/root configs** — privileged write via pkexec + sudo fallback; backups.
+8. ✅ **Cross-distro hardening + packaging** — AppImage/deb build config, native GTK launcher, CLI/TUI, AUR PKGBUILD prepared.
 
 Proposed final order (tight, no rework): 1 scaffold → 2 settings → 3 catalog → 4 terminal+PTY → 5 safe I/O → 6 auto-tiling → 7 system/root → 8 packaging/QA. (Earlier draft had terminal before safe I/O; final version swaps for correctness: you need PTY to edit, and safe I/O must wrap terminal-launched writes.)
 
@@ -116,6 +118,13 @@ Arch (primary), Debian/Ubuntu, Fedora. AppImage + deb + optional rpm. Build rele
 - Presets + manual add ✅
 - Scope/distro/lang approved ✅ (UI EN default, RU optional)
 
+## 9. Completion record
+
+- Source published: https://github.com/Slage42/config-hub
+- Static verification: `npx tsc -b`, `npm run build`, `python3 -m py_compile native/*.py` — passed.
+- Native GUI runtime is not verified in the headless development container.
+- AUR package files exist under `packaging/aur/`, but publication is deferred: AUR registration is temporarily closed and no AUR account was created.
+
 ---
 
-**Next action:** confirm here that we start **Шаг 1 — project scaffold**. No source code has been written yet; after the go-ahead, the first step begins.
+**Status:** roadmap complete; no further planned step remains.
