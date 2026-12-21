@@ -2,7 +2,7 @@ pkgbase = config-hub
 	pkgdesc = Native GTK/WebKit + TUI manager for Linux configuration files
 	pkgver = 0.1.0
 	pkgrel = 1
-	url = https://github.com/slage/config-hub
+	url = https://github.com/Slage42/config-hub
 	arch = any
 	license = MIT
 	makedepends = git
@@ -15,7 +15,7 @@ pkgbase = config-hub
 	optdepends = ttf-fira-code: Fira Code editor font
 	optdepends = ttf-iosevka: Iosevka editor font
 	optdepends = ttf-dejavu: DejaVu Sans Mono editor font
-	source = config-hub::git+https://github.com/slage/config-hub.git#tag=v0.1.0
+	source = config-hub::git+https://github.com/Slage42/config-hub.git#tag=v0.1.0
 	sha256sums = SKIP
 
 pkgname = config-hub

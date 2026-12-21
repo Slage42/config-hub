@@ -1,10 +1,10 @@
-# Maintainer: slage <slage@users.noreply.github.com>
+# Maintainer: Slage42 <slage@users.noreply.github.com>
 pkgname=config-hub
 pkgver=0.1.0
 pkgrel=1
 pkgdesc="Native GTK/WebKit + TUI manager for Linux configuration files"
 arch=('any')
-url="https://github.com/slage/config-hub"
+url="https://github.com/Slage42/config-hub"
 license=('MIT')
 depends=(
   'gtk3'
@@ -20,7 +20,7 @@ optdepends=(
   'ttf-dejavu: DejaVu Sans Mono editor font'
 )
 makedepends=('git')
-source=("$pkgname::git+https://github.com/slage/config-hub.git#tag=v$pkgver")
+source=("$pkgname::git+https://github.com/Slage42/config-hub.git#tag=v$pkgver")
 sha256sums=('SKIP')
 
 package() {
